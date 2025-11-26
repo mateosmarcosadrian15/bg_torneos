@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_torneo,bg_torneos.torneo,model_bg_torneos_torneo,base.group_user,1,1,1,1
+access_inscripcion,bg_torneos.inscripcion,model_bg_torneos_inscripcion,base.group_user,1,1,1,1
+access_partida,bg_torneos.partida,model_bg_torneos_partida,base.group_user,1,1,1,1

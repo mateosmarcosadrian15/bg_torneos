@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Acción del reporte -->
+    <record id="action_report_torneo" model="ir.actions.report">
+        <!-- Nombre del informe que se verá en el botón Imprimir -->
+        <field name="name">Informe del Torneo</field>
+
+        <!-- Nombre técnico del torneo sobre el que se genera el informe -->
+        <field name="model">bg_torneos.torneo</field>
+
+        <!-- Tipo de reporte: puede ser qweb-pdf o qweb-html -->
+        <field name="report_type">qweb-pdf</field>
+
+        <!-- Nombre técnico de la plantilla QWeb -->
+        <field name="report_name">bg_torneos.report_torneo</field>
+
+        <field name="report_file">bg_torneos.report_torneo</field>
+
+        <!-- Enlace entre la acción y el modelo -->
+        <field name="binding_model_id" ref="bg_torneos.model_bg_torneos_torneo"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla QWeb del informe -->
+    <template id="report_torneo">
+        <!-- Llama a la estructura general de los reportes de Odoo -->
+        <t t-call="web.html_container">
+            <!-- Itera sobre los registros seleccionados -->
+            <t t-foreach="docs" t-as="dpto">
+                <!-- Inserta el diseño estándar con encabezado y pie -->
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Título del reporte -->
+                        <h2>Informe de <t t-esc="dpto.display_name"/></h2>
+
+                        <!-- Ejemplo de tabla con datos -->
+                        <table class="table table-sm table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Fecha Fin</th>
+                                    <th>Reglas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>                         
+                                        <td><t t-esc="dpto.nombre_torneo"/></td>
+                                        <td><t t-esc="dpto.fecha_inicio"/></td>
+                                        <td><t t-esc="dpto.fecha_fin"/></td>
+                                        <td><t t-esc="dpto.reglas"/></td>
+                                    
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

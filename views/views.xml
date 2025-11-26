@@ -1,0 +1,175 @@
+<odoo>
+  <data>
+    <!--================================================-->
+    <!--VISTA TORNEO-->
+    <!--================================================-->
+
+    <record id="view_torneo_list" model="ir.ui.view">
+      <field name="name">bg_torneos.torneo.list</field>
+      <field name="model">bg_torneos.torneo</field>
+      <field name="arch" type="xml">
+        <list string="Torneos">
+          <!--COLUMNAS-->
+          <field name="nombre_torneo" />
+          <field name="juego_id" />
+          <field name="fecha_inicio" />
+          <field name="fecha_fin" />
+          <field name="reglas" />
+        </list>
+      </field>
+    </record>
+    <!--FORMULARIO DE ALTA PARA TORNEOS-->
+    <record id="view_torneo_form" model="ir.ui.view">
+      <field name="name">bg_torneos.torneo.form</field>
+      <field name="model">bg_torneos.torneo</field>
+      <field name="arch" type="xml">
+        <form string="Torneo">
+          <header>
+            <!-- Botón para lanzar el reporte PDF -->
+            <button name="%(action_report_torneo)d"
+              string="Inscripciones torneo"
+              type="action"
+              class="oe_highlight"
+              icon="fa-print" />
+          </header>
+          <sheet>
+            <group>
+              <field name="nombre_torneo" />
+              <field name="juego_id" />
+              <field name="fecha_inicio" />
+              <field name="fecha_fin" />
+              <field name="reglas" />
+            </group>
+            <notebook>
+              <page string="Inscripciones">
+                <field name="inscripcion_ids" />
+              </page>
+               <page string="Partidas">
+                <field name="partida_ids" />
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!--================================================-->
+    <!--VISTA INSCRIPCION-->
+    <!--================================================-->
+
+    <record id="view_inscripcion_list" model="ir.ui.view">
+      <field name="name">bg_torneos.inscripcion.list</field>
+      <field name="model">bg_torneos.inscripcion</field>
+      <field name="arch" type="xml">
+        <list string="Inscripciones">
+          <!--COLUMNAS-->
+          <field name="torneo_id" />
+          <field name="usuario_id" /> 
+          <field name="fecha_inscripcion" />
+        </list>
+      </field>
+    </record>
+    <!--FORMULARIO DE ALTA PARA INSCRIPCIONES-->
+    <record id="view_inscripcion_form" model="ir.ui.view">
+      <field name="name">bg_torneos.inscripcion.form</field>
+      <field name="model">bg_torneos.inscripcion</field>
+      <field name="arch" type="xml">
+        <form string="Inscripciones">
+          <sheet>
+            <group>
+              <!--CAMPOS PARA CREAR UNA INSCRIPCION-->
+              <field name="torneo_id" />
+              <field name="usuario_id" /> 
+              <field name="fecha_inscripcion" />
+            </group>
+            <notebook>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
+    <!--================================================-->
+    <!--VISTA PARTIDA-->
+    <!--================================================-->
+
+    <record id="view_partida_list" model="ir.ui.view">
+      <field name="name">bg_torneos.partida.list</field>
+      <field name="model">bg_torneos.partida</field>
+      <field name="arch" type="xml">
+        <list string="Partidas">
+          <!--COLUMNAS-->
+          <field name="torneo_id" />
+          <field name="ronda" />
+          <field name="fecha_partida" />
+          <field name="participante1_id" />
+          <field name="participante2_id" />
+          <field name="resultado" />
+          <field name="ganador_id" />
+        </list>
+      </field>
+    </record>
+    <!--FORMULARIO DE ALTA PARA PARTIDAS-->
+    <record id="view_partida_form" model="ir.ui.view">
+      <field name="name">bg_torneos.partida.form</field>
+      <field name="model">bg_torneos.partida</field>
+      <field name="arch" type="xml">
+        <form string="Partida">
+          <sheet>
+            <group>
+              <!--CAMPOS PARA CREAR UN PARTIDA-->
+              <field name="torneo_id" />
+              <field name="ronda" />
+              <field name="fecha_partida" />
+              <field name="participante1_id" />
+              <field name="participante2_id" />
+              <field name="resultado" />
+              <field name="ganador_id" />
+            </group>
+            <notebook>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
+    <!--================================================-->
+    <!--ACCIONES Y MENÚS-->
+    <!--================================================-->
+
+    <!--Acciones para las vistas-->
+    <record id="action_torneo" model="ir.actions.act_window">
+      <field name="name">Torneos</field>
+      <field name="res_model">bg_torneos.torneo</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_inscripcion" model="ir.actions.act_window">
+      <field name="name">Inscripciones</field>
+      <field name="res_model">bg_torneos.inscripcion</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_partida" model="ir.actions.act_window">
+      <field name="name">Partidas</field>
+      <field name="res_model">bg_torneos.partida</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!--Menú principal-->
+    <menuitem id="menu_bg_torneos_root" name="Torneos y Partidas" 
+    web_icon="bg_torneos,static/description/icon.png"/>
+
+    <!--Submenús-->
+    <menuitem id="menu_bg_torneos_torneos" name="Torneos"
+      parent="menu_bg_torneos_root" action="action_torneo" />
+
+    <menuitem id="menu_bg_torneos_inscripciones" name="Inscripciones"
+      parent="menu_bg_torneos_root" action="action_inscripcion" />
+
+    <menuitem id="menu_ebg_torneos_partida" name="Partidas"
+      parent="menu_bg_torneos_root" action="action_partida" />
+  </data>
+</odoo>
